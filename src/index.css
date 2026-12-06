@@ -1,0 +1,118 @@
+@import url("https://fonts.googleapis.com/css2?family=Aldrich&family=Geo:ital@0;1&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&family=Manrope:wght@200..800&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-geo: "Geo", sans-serif;
+  --font-geist: "Geist", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+}
+
+body {
+  font-family: var(--font-geist);
+  background-color: black;
+  color: white;
+}
+
+h1 {
+  font-family: var(--font-geo);
+}
+
+/* Custom styles for specific animations and elements */
+.pulsing-dot {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #00ffcc;
+  box-shadow: 0 0 0 rgba(0, 255, 204, 0.4);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translateY(-50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.4);
+  }
+  70% {
+    transform: translateY(-50%) scale(1.5);
+    box-shadow: 0 0 0 10px rgba(0, 255, 204, 0);
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 204, 0);
+  }
+}
+
+.intro-button {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.intro-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background-color: white;
+  z-index: 0;
+  transition: width 0.4s ease;
+}
+
+.intro-button:hover::before {
+  width: 100%;
+}
+
+.intro-button:hover {
+  color: black;
+}
+
+.intro-button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dropdown hover effects for dark theme */
+.dropdown-menu-item {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease;
+}
+.dropdown-menu-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  z-index: 0;
+  transition: width 0.4s ease;
+}
+.dropdown-menu-item:hover::before {
+  width: 100%;
+}
+.dropdown-menu-item:hover {
+  color: white;
+}
+.dropdown-menu-item span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar hiding for dropdown */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

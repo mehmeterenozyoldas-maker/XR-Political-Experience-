@@ -1,0 +1,10 @@
+{
+  "name": "Remix Censored - Press Freedom Visualizer",
+  "description": "Visualizes press freedom indexes around the world through camera pixellation. A one-to-one port of the original Censored project.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
